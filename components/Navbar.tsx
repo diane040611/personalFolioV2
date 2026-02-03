@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
+import { config } from '@/lib/config'
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -17,6 +18,7 @@ const navItems = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isProjectsHovered, setIsProjectsHovered] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,6 +47,9 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
+                className="relative"
+                onMouseEnter={() => item.name === 'Projects' && setIsProjectsHovered(true)}
+                onMouseLeave={() => item.name === 'Projects' && setIsProjectsHovered(false)}
               >
                 <Link
                   href={item.href}
@@ -53,6 +58,33 @@ export default function Navbar() {
                   {item.name}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
                 </Link>
+                
+                {/* Projects Dropdown */}
+                {item.name === 'Projects' && (
+                  <AnimatePresence>
+                    {isProjectsHovered && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute top-full left-0 mt-2 w-48 glass rounded-lg shadow-lg overflow-hidden z-50"
+                      >
+                        <div className="py-2">
+                          {config.projects.list.map((project) => (
+                            <Link
+                              key={project.slug}
+                              href={`/Project/${project.slug}`}
+                              className="block px-4 py-2 text-gray-700 hover:bg-white/10 hover:text-primary-500 transition-colors"
+                            >
+                              {project.title}
+                            </Link>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
               </motion.div>
             ))}
           </div>
