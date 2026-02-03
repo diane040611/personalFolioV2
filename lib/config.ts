@@ -40,7 +40,13 @@ export const config = {
       "With expertise in modern web technologies, I specialize in building scalable applications that make a difference.",
       "When I'm not coding, you can find me exploring new technologies, contributing to open source, or sharing knowledge with the community.",
     ],
-    image: '/images/profile.jpg', // Add your profile image
+    image: '/images/profile.jpg', // Add your profile image (legacy support)
+    images: [
+      '/images/profile.jpg',
+      '/images/about1.jpg',
+      '/images/about2.jpg',
+      // Add more image paths here
+    ],
   },
 
   //Experience Section

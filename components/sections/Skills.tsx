@@ -39,7 +39,6 @@ export default function Skills() {
             <h2 className="text-4xl md:text-5xl tracking-tight mb-4">
               <span className="gradient-text">{config.skills.title}</span>
             </h2>
-            <p className="text-gray-700 text-lg mb-4">{config.skills.subtitle}</p>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-400 to-primary-600 mx-auto rounded-full" />
           </motion.div>
 

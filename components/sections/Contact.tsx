@@ -40,9 +40,6 @@ export default function Contact() {
             <h2 className="text-4xl md:text-5xl tracking-tight mb-4">
               <span className="gradient-text">{config.contact.title}</span>
             </h2>
-            <p className="text-gray-700 text-lg max-w-2xl mx-auto mb-4">
-              {config.contact.subtitle}
-            </p>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-400 to-primary-600 mx-auto rounded-full" />
           </motion.div>
 
