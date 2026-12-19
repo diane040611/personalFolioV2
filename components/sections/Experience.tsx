@@ -24,7 +24,7 @@ const itemVariants = {
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-padding relative">
+    <section id="experience" className="section-padding pt-32 min-h-screen relative">
       <div className="container-custom">
         <motion.div
           initial="hidden"
@@ -34,10 +34,10 @@ export default function Experience() {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl tracking-tight mb-4">
-              <span className="gradient-text">{config.experience.title}</span>
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-400 to-primary-600 mx-auto rounded-full" />
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-light tracking-wide text-black mb-4">
+            {config.experience.title}
+          </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-accent-400 to-accent-600 mx-auto rounded-full" />
           </motion.div>
 
           {/* Experience List */}
@@ -46,24 +46,37 @@ export default function Experience() {
               <motion.div
                 key={`${item.company}-${item.role}`}
                 variants={itemVariants}
-                className="border-l-2 border-primary-500/30 pl-6"
+                className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
               >
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                  <h3 className="text-xl font-semibold text-gray-800">
-                    {item.role}
-                  </h3>
-                  <span className="text-sm text-gray-500">
-                    {item.duration}
-                  </span>
+                {/* Company logo */}
+                <div className="flex-shrink-0 w-28 h-20 flex items-center justify-center">
+                  {'logo' in item && item.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.logo} alt={item.company} className="max-w-full max-h-full object-contain" />
+                  ) : (
+                    <div className="w-16 h-16 rounded-full bg-primary-500/10 border border-primary-500/30 flex items-center justify-center text-xl font-semibold text-black">
+                      {item.company[0]}
+                    </div>
+                  )}
                 </div>
 
-                <p className="text-gray-600 font-medium mb-2">
-                  {item.company}
-                </p>
-
-                <p className="text-gray-700 leading-relaxed">
-                  {item.description}
-                </p>
+                <div className="flex-1 w-full">
+                  <h3 className="text-xl font-normal text-black mb-2">{item.role}</h3>
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex flex-wrap gap-2">
+                      {item.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-3 py-1 bg-white text-black rounded-full text-sm font-medium border border-primary-500/30"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="text-sm text-black whitespace-nowrap">{item.duration}</span>
+                  </div>
+                  <p className="text-black leading-relaxed">{item.description}</p>
+                </div>
               </motion.div>
             ))}
           </div>

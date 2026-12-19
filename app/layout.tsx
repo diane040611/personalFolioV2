@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={roboto.variable}>
-      <body>
+      <body className="font-sans">
         <Navbar />
         <main>{children}</main>
         <Footer />

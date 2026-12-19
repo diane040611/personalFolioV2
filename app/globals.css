@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-roboto: 'Roboto', system-ui, -apple-system, sans-serif;
-}
 
 * {
   margin: 0;
@@ -17,7 +14,7 @@ html {
 }
 
 body {
-  font-family: var(--font-roboto);
+  font-family: var(--font-roboto), system-ui, -apple-system, sans-serif;
   background: #fffefe;
   color: #000000;
   overflow-x: hidden;
@@ -38,12 +35,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #91adda;
+  background: #0B1F3A;
 }
 
 /* Gradient text utility */
 .gradient-text {
-  background: linear-gradient(135deg, #4c5a71 0%, #8a8c8f 100%);
+  background: linear-gradient(135deg, #0B1F3A 0%, #34517f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -1,14 +1,11 @@
 'use client'
 
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react'
+import { Github, Linkedin } from 'lucide-react'
 import { config } from '@/lib/config'
 import { motion } from 'framer-motion'
 
 const socialLinks = [
-  { icon: Github, href: config.personal.github, label: 'GitHub' },
   { icon: Linkedin, href: config.personal.linkedin, label: 'LinkedIn' },
-  { icon: Twitter, href: config.personal.twitter, label: 'Twitter' },
-  { icon: Mail, href: `mailto:${config.personal.email}`, label: 'Email' },
 ]
 
 export default function Footer() {
@@ -33,7 +30,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.2, y: -2 }}
                 whileTap={{ scale: 0.9 }}
-                className="text-gray-400 hover:text-primary-400 transition-colors"
+                className="text-accent-500 hover:text-accent-700 transition-colors"
                 aria-label={label}
               >
                 <Icon size={20} />
@@ -41,10 +38,6 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Made with */}
-          <p className="text-gray-400 text-sm">
-            Made with <span className="text-red-500">♥</span> using Next.js
-          </p>
         </div>
       </div>
     </footer>

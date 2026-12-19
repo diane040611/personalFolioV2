@@ -45,7 +45,7 @@ export default function About() {
   }
 
   return (
-    <section id="about" className="section-padding relative">
+    <section id="about" className="section-padding pt-32 min-h-screen relative">
       <div className="container-custom">
         <motion.div
           initial="hidden"
@@ -55,10 +55,10 @@ export default function About() {
         >
           {/* Section Title */}
           <motion.div variants={itemVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl tracking-tight mb-4">
-            <span className="gradient-text">{config.about.title}</span>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-light tracking-wide text-black mb-4">
+              {config.about.title}
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-400 to-primary-600 mx-auto rounded-full" />
+            <div className="w-24 h-1 bg-gradient-to-r from-accent-400 to-accent-600 mx-auto rounded-full" />
           </motion.div>
 
           {/* Content */}
@@ -69,7 +69,7 @@ export default function About() {
                 <motion.p
                   key={index}
                   variants={itemVariants}
-                  className="text-lg text-gray-700 leading-relaxed"
+                  className="text-lg text-black leading-relaxed"
                 >
                   {paragraph}
                 </motion.p>

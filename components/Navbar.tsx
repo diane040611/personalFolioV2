@@ -7,18 +7,17 @@ import Link from 'next/link'
 import { config } from '@/lib/config'
 
 const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Experience', href: '/experience' },
+  { name: 'Projects', href: '/projects' },
 ]
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isProjectsHovered, setIsProjectsHovered] = useState(false)
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -53,10 +52,10 @@ export default function Navbar() {
               >
                 <Link
                   href={item.href}
-                  className="text-gray-700 hover:text-primary-500 transition-colors relative group"
+                  className="text-black hover:text-accent-500 transition-colors relative group"
                 >
                   {item.name}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-500 group-hover:w-full transition-all duration-300" />
                 </Link>
                 
                 {/* Projects Dropdown */}
@@ -75,7 +74,7 @@ export default function Navbar() {
                             <Link
                               key={project.slug}
                               href={`/Project/${project.slug}`}
-                              className="block px-4 py-2 text-gray-700 hover:bg-white/10 hover:text-primary-500 transition-colors"
+                              className="block px-4 py-2 text-black hover:bg-primary-100 hover:text-accent-500 transition-colors"
                             >
                               {project.title}
                             </Link>
@@ -91,7 +90,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-300 hover:text-white transition-colors"
+            className="md:hidden text-black hover:text-white transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -114,7 +113,7 @@ export default function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block text-gray-300 hover:text-white transition-colors py-2"
+                  className="block text-black hover:text-white transition-colors py-2"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
