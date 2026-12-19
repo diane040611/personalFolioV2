@@ -36,7 +36,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container-custom">
-        <div className="flex items-center justify-start md:justify-center h-20">
+        <div className="flex items-center justify-end md:justify-center h-20 px-4 sm:px-6 md:px-0">
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
@@ -90,7 +90,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-black hover:text-white transition-colors"
+            className="md:hidden p-2 -mr-2 text-black hover:text-primary-500 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -108,12 +108,12 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden glass border-t border-white/10"
           >
-            <div className="container-custom py-4 space-y-4">
+            <div className="container-custom px-4 sm:px-6 py-4 space-y-4">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="block text-black hover:text-white transition-colors py-2"
+                  className="block text-black hover:text-primary-500 transition-colors py-2"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
