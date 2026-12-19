@@ -36,7 +36,7 @@ export default function Navbar() {
       }`}
     >
       <div className="container-custom">
-        <div className="flex items-center justify-center h-20">
+        <div className="flex items-center justify-start md:justify-center h-20">
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
