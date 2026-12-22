@@ -47,7 +47,7 @@ export const config = {
     subtitle: 'My professional and technical journey',
     items: [
       {
-        role: 'Mechanisms & Deployable Product Intern',
+        role: 'Electromechanical R&D Intern',
         company: 'Northrop Grumman',
         skills: ['CATIA', 'Manufacturing'],
         duration: 'May 2026 – Present',
